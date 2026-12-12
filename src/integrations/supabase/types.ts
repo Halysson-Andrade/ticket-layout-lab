@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -24,6 +24,7 @@ export type Database = {
           id: string
           metadata: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_user_id?: string | null
@@ -55,6 +56,7 @@ export type Database = {
           trade_name: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cnpj?: string | null
           created_at?: string
@@ -91,6 +93,7 @@ export type Database = {
           url_list_setores: string | null
           url_update_mapa: string | null
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -138,6 +141,7 @@ export type Database = {
           id_usuario_externo: string
           used: boolean
         }
+        ComputedFields: never
         Insert: {
           code: string
           company_id: string
@@ -176,11 +180,12 @@ export type Database = {
           id: string
           id_evento_externo: string | null
           last_sync_at: string | null
-          map_json: Json
+          map_json: NonNullable<Json>
           name: string
           sync_status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           company_id?: string | null
           created_at?: string
@@ -188,7 +193,7 @@ export type Database = {
           id?: string
           id_evento_externo?: string | null
           last_sync_at?: string | null
-          map_json?: Json
+          map_json?: NonNullable<Json>
           name: string
           sync_status?: string
           updated_at?: string
@@ -200,7 +205,7 @@ export type Database = {
           id?: string
           id_evento_externo?: string | null
           last_sync_at?: string | null
-          map_json?: Json
+          map_json?: NonNullable<Json>
           name?: string
           sync_status?: string
           updated_at?: string
@@ -228,6 +233,7 @@ export type Database = {
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           company_id?: string | null
           created_at?: string
@@ -275,6 +281,7 @@ export type Database = {
           status: string
           venue: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           company_id: string
@@ -315,6 +322,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
